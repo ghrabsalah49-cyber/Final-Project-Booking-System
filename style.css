@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px/1.6 Tahoma,
+    Arial,
+    sans-serif;
+  color: #173850;
+  background: #f1f5f7;
+}
+.container {
+  width: min(94%, 980px);
+  margin: auto;
+}
+header {
+  background: #16394f;
+  color: white;
+  border-bottom: 4px solid #11a59b;
+}
+header .container {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 24px 0;
+}
+.calendar {
+  width: 46px;
+  height: 46px;
+  border: 2px solid #bfe8e7;
+  border-radius: 8px;
+  background: radial-gradient(circle, #bfe8e7 2px, transparent 3px) 0 0 / 14px
+    14px;
+  flex-shrink: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 26px;
+}
+header p {
+  color: #d6e8ee;
+}
+ol {
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+li,
+section,
+.card,
+aside {
+  background: white;
+  border: 1px solid #d5e0e6;
+  border-radius: 9px;
+}
+li {
+  flex: 1;
+  padding: 9px 0;
+  text-align: center;
+  font-weight: bold;
+  color: #526878;
+}
+li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: inline-block;
+  background: #e8eff2;
+  width: 24px;
+  line-height: 24px;
+  border-radius: 50%;
+  margin-left: 8px;
+}
+li[aria-current],
+.selected,
+.slot {
+  background: #e2f5f2;
+  color: #056662;
+  border-color: #168884;
+}
+li[aria-current]::before,
+button,
+.slot[aria-pressed="true"] {
+  background: #087b78;
+  color: white;
+}
+section {
+  padding: 24px;
+}
+h2 {
+  font-size: 22px;
+  outline: none;
+}
+#summary {
+  color: #50687a;
+  border-bottom: 1px solid #d9e4ea;
+  padding: 4px 0 16px;
+  margin-bottom: 18px;
+}
+#choices,
+#schedule,
+#slots {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr);
+}
+[hidden] {
+  display: none !important;
+}
+.card {
+  padding: 18px;
+}
+.card bdi {
+  color: #086c68;
+  font-weight: bold;
+  font-size: 14px;
+}
+.card h3 {
+  margin: 5px 0 14px;
+}
+button,
+input {
+  width: 100%;
+  border: 1px solid transparent;
+  font: inherit;
+  border-radius: 6px;
+  padding: 6px;
+}
+button {
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: #075c5a;
+  color: white;
+}
+#back {
+  margin-top: 15px;
+  background: transparent;
+  color: #076e6b;
+  width: auto;
+}
+#schedule {
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+}
+#slots {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+small {
+  float: left;
+  font-size: 14px;
+  font-weight: normal;
+}
+.slot {
+  font-size: 14px;
+  border-color: #91d4cc;
+}
+.slot span {
+  display: block;
+  font-size: 12px;
+}
+.slot:disabled {
+  color: #a42a3a;
+  background: #ffe6ea;
+  border-color: #efa6ae;
+  cursor: default;
+}
+.break {
+  grid-column: 1 / -1;
+  background: #e6edf1;
+  padding: 6px;
+  text-align: center;
+  border-radius: 5px;
+}
+aside {
+  padding: 16px;
+  background: #f7fafb;
+  align-self: start;
+}
+#message {
+  text-align: center;
+  padding: 32px 5px;
+}
+#message:empty {
+  display: none;
+}
+#message strong {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.success {
+  color: #08654a;
+  background: #e1f6ee;
+}
+.selected {
+  padding: 6px 10px;
+  margin: 8px 0;
+}
+#time {
+  float: left;
+  font-weight: bold;
+}
+label {
+  display: block;
+  margin: 9px 0 3px;
+  font-size: 14px;
+  font-weight: bold;
+}
+input {
+  border-color: #bfced6;
+}
+form button {
+  margin-top: 16px;
+}
+form span,
+.error {
+  color: #ae1d31;
+  font-size: 14px;
+}
+input[aria-invalid="true"] {
+  border-color: #ae1d31;
+}
+footer {
+  text-align: center;
+  font-size: 14px;
+  color: #536978;
+  padding: 18px;
+}
+@media (max-width: 800px) {
+  #schedule,
+  #choices {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 14px;
+  }
+  ol {
+    gap: 4px;
+    font-size: 14px;
+  }
+  li::before {
+    display: block;
+    margin: 0 auto 3px;
+  }
+  h1 {
+    font-size: 20px;
+  }
+  header p {
+    font-size: 13px;
+  }
+  header .container {
+    gap: 10px;
+  }
+}
+@media (max-width: 490px) {
+  #slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

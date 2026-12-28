@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حجز موعد مناقشة المشروع النهائي</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="calendar" aria-hidden="true"></div>
+        <div>
+          <h1>مناقشة المشاريع النهائية</h1>
+          <p>احجز موعد مناقشة مشروعك مع محاضر المساق</p>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <ol>
+        <li>المساق</li>
+        <li>المحاضر</li>
+        <li>اليوم</li>
+        <li>الموعد</li>
+      </ol>
+      <section>
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="summary"></p>
+        <div id="choices"></div>
+        <div id="schedule" hidden>
+          <div>
+            <h3>الفترات الزمنية <small id="duration"></small></h3>
+            <div id="slots"></div>
+          </div>
+          <aside id="panel">
+            <div id="message" role="status"></div>
+            <form hidden novalidate>
+              <h3>بيانات الطالب</h3>
+              <p class="selected">
+                الموعد المختار <bdi id="time" dir="ltr"></bdi>
+              </p>
+              <label for="fullName">الاسم الكامل</label>
+              <input
+                id="fullName"
+                required
+                minlength="3"
+                maxlength="100"
+                pattern="[A-Za-zء-غف-ي ]+"
+                aria-describedby="nameError"
+              />
+              <span id="nameError"></span>
+              <label for="number">الرقم الجامعي</label>
+              <input
+                id="number"
+                dir="ltr"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                minlength="8"
+                maxlength="8"
+                aria-describedby="numberError"
+              />
+              <span id="numberError"></span>
+              <label for="email">البريد الإلكتروني</label>
+              <input
+                id="email"
+                dir="ltr"
+                type="email"
+                required
+                maxlength="100"
+                aria-describedby="emailError"
+              />
+              <span id="emailError"></span>
+              <label for="project">عنوان المشروع</label>
+              <input
+                id="project"
+                required
+                minlength="5"
+                maxlength="100"
+                aria-describedby="projectError"
+              />
+              <span id="projectError"></span>
+              <button type="submit">تأكيد الحجز</button>
+            </form>
+          </aside>
+        </div>
+        <button id="back" hidden></button>
+      </section>
+    </main>
+    <footer>تُحفظ الحجوزات في هذا المتصفح فقط</footer>
+  </body>
+</html>
